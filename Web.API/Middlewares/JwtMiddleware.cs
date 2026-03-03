@@ -25,9 +25,9 @@ namespace Web.API.Middlewares
                 var userInfor = userService.GetUserInfor((Guid)userId);
                 // attach user to context on successful jwt validation
                 context.Items[ContextItems.UserId] = userInfor.UserId;
-                context.Items[ContextItems.Username] = userInfor.Username;
-                context.Items[ContextItems.StaffId] = userInfor.StaffId;
-                context.Items[ContextItems.StaffName] = userInfor.StaffName;
+                context.Items[ContextItems.Username] = userInfor.UserName;
+                context.Items[ContextItems.AccountId] = userInfor.AccountId;
+                context.Items[ContextItems.AccountName] = userInfor.AccountName;
                 context.Items[ContextItems.Role] = userInfor.Role;
             }
             await _next(context);

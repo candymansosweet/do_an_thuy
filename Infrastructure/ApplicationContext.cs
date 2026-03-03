@@ -14,12 +14,8 @@ namespace Infrastructure
 {
     public class ApplicationContext : DbContext
     {
-        public DbSet<Staff> Staffs { get; set; }
+        public DbSet<User> Users { get; set; }
         public DbSet<Account> Accounts { get; set; }
-        public DbSet<Project> Projects { get; set; }
-        public DbSet<ProjectMem> ProjectMems { get; set; }
-        public DbSet<Domain.Entities.Task> Tasks { get; set; }
-        public DbSet<TaskFile> TaskFiles { get; set; }
         protected readonly IConfiguration Configuration;
         public ApplicationContext(IConfiguration configuration)
         {

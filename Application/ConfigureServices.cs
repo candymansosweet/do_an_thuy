@@ -2,9 +2,7 @@
 using Application.Authenticates;
 using Application.FileStorages;
 using Application.PathServices;
-using Application.Projects;
-using Application.Staffs;
-using Application.Tasks;
+using Application.User;
 using Common.Services.JwtTokenService;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -23,9 +21,7 @@ namespace Application
             //    .SetBasePath(Path.Combine(Directory.GetCurrentDirectory(), "..", "Infrastructure"))
             //    .AddJsonFile("appsettings.json")
             //    .Build(); ;
-            services.AddTransient<IStaffRespository, StaffRespository>();
-            services.AddTransient<IProjectRespository, ProjectRespository>();
-            services.AddTransient<ITaskRespository, TaskRespository>();
+            services.AddTransient<IUserRespository, UserRespository>();
             services.AddTransient<IAccountRepository, AccountRepository>();
             services.AddTransient<IAuthenticateRespository, AuthenticateRespository>();
             services.AddTransient<IFileStorageService, FileStorageService>();

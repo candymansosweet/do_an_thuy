@@ -1,117 +1,98 @@
-using Application.Tasks;
-using Application.Tasks.Request;
+﻿using Application.User;
+using Application.User.Request;
 using Common.Exceptions;
 using Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Web.API.Attributes;
 
 namespace Web.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class TasksController : ControllerBase
+    public class UsersController : ControllerBase
     {
-        private readonly ITaskRespository _taskRespository;
-        public TasksController(
-            ITaskRespository taskRespository)
+        private readonly IUserRespository _userRespository;
+        public UsersController(
+            IUserRespository userRespository) : base()
         {
-            _taskRespository = taskRespository;
+            _userRespository = userRespository;
         }
         [HttpGet]
-        public IActionResult Filter([FromQuery] FilterTaskRequest request)
+        public IActionResult Filter([FromQuery] FilterUserRequest request)
         {
             try
             {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.Filter(request));
+                return StatusCode(StatusCodes.Status200OK, _userRespository.Filter(request));
             }
             catch (AppException)
             {
-                throw;
+                throw; // Rethrow AppException to be handled by ErrorHandlerMiddleware
             }
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
-
         [HttpPost]
-        public IActionResult Add([FromBody] CreateTaskRequest request)
+        public IActionResult Add([FromBody] CreateUserRequest request)
         {
             try
             {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.Create(request));
+                return StatusCode(StatusCodes.Status200OK, _userRespository.Create(request));
             }
             catch (AppException)
             {
-                throw;
+                throw; // Rethrow AppException to be handled by ErrorHandlerMiddleware
             }
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
-        }
 
+        }
         [HttpGet("{id}")]
-        public IActionResult GetById(Guid id)
+        public IActionResult GetDetailById(Guid id)
         {
             try
             {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.GetById(id));
+                return StatusCode(StatusCodes.Status200OK, _userRespository.GetDetailById(id));
             }
             catch (AppException)
             {
-                throw;
+                throw; // Rethrow AppException to be handled by ErrorHandlerMiddleware
             }
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
-        }
 
+        }
         [HttpPut]
-        public IActionResult Update([FromBody] UpdateTaskRequest request)
+        public IActionResult Update([FromBody] UpdateUserRequest request)
         {
             try
             {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.Update(request));
+                return StatusCode(StatusCodes.Status200OK, _userRespository.Update(request));
             }
-            catch (AppException)
+            catch(AppException)
             {
-                throw;
+                throw; // Rethrow AppException to be handled by ErrorHandlerMiddleware
             }
             catch (Exception ex)
             {
                 return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
             }
         }
-
         [HttpDelete("{id}")]
         public IActionResult Delete(Guid id)
         {
             try
             {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.Delete(id));
+                return StatusCode(StatusCodes.Status200OK, _userRespository.DeleteById(id));
             }
             catch (AppException)
             {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
-            }
-        }
-        [HttpPost("Start/{id}")]
-        public IActionResult Start(Guid id)
-        {
-            try
-            {
-                return StatusCode(StatusCodes.Status200OK, _taskRespository.Start(id));
-            }
-            catch (AppException)
-            {
-                throw;
+                throw; // Rethrow AppException to be handled by ErrorHandlerMiddleware
             }
             catch (Exception ex)
             {
@@ -119,4 +100,4 @@ namespace Web.API.Controllers
             }
         }
     }
-} 
+}

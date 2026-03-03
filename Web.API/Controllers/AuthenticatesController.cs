@@ -1,7 +1,5 @@
 ﻿using Application.Accounts.Request;
 using Application.Authenticates;
-using Application.Staffs;
-using Application.Staffs.Request;
 using Common.Exceptions;
 using Common.Models;
 using Domain.Entities;

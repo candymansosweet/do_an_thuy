@@ -32,7 +32,7 @@ namespace Application.Accounts
             {
                 Name = request.Name,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
-                StaffId = request.StaffId,
+                UserId = request.UserId,
                 Role = request.Role
             };
 
@@ -54,7 +54,7 @@ namespace Application.Accounts
 
             existingAccount.Name = request.Name;
             existingAccount.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password);
-            existingAccount.StaffId = request.StaffId;
+            existingAccount.UserId = request.UserId;
             existingAccount.Role = request.Role;
 
             _context.Accounts.Update(existingAccount);

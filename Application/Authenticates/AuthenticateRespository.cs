@@ -1,7 +1,7 @@
 ﻿using Application.Accounts;
 using Application.Accounts.Request;
 using Application.Authenticates.Response;
-using Application.Staffs;
+using Application.User;
 using Azure;
 using Common.Exceptions;
 using Common.Services.JwtTokenService;
@@ -18,38 +18,38 @@ namespace Application.Authenticates
     public class AuthenticateRespository: IAuthenticateRespository
     {
         private readonly IAccountRepository _accountRepository;
-        private readonly IStaffRespository _staffRespository;
+        private readonly IUserRespository _userRespository;
         private readonly IJwtTokenService _jwtTokenService;
 
         public AuthenticateRespository(
             IAccountRepository accountRepository,
-            IStaffRespository staffRespository,
+            IUserRespository userRespository,
             IJwtTokenService jwtTokenService
             )
         {
             _accountRepository = accountRepository;
-            _staffRespository = staffRespository;
+            _userRespository = userRespository;
             _jwtTokenService = jwtTokenService;
         }
         public AuthenticateResponse Authenticate(AuthenticateRequest request, string secretString)
         {
-            Account? user = _accountRepository.GetQueryable().FirstOrDefault(a => a.Name == request.UserName);
-            if (user == null)
+            Account? acc = _accountRepository.GetQueryable().FirstOrDefault(a => a.Name == request.UserName);
+            if (acc == null)
             {
                 throw new AppException("Không tìm thấy Account " + request.UserName);
             }
 
             // validate
-            if (user == null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+            if (acc == null || !BCrypt.Net.BCrypt.Verify(request.Password, acc.PasswordHash))
                 throw new AppException(ExceptionCode.Invalidate, "Username or password is incorrect");
-            Staff staff = _staffRespository.GetQueryable().FirstOrDefault(s => s.Id == user.StaffId);
-            if (staff == null)
-                throw new AppException("Không tìm thấy Staff " + user.StaffId);
+            Domain.Entities.User? user = _userRespository.GetQueryable().FirstOrDefault(s => s.Id == acc.UserId);
+            if (user == null)
+                throw new AppException("Không tìm thấy user " + acc.UserId);
             AuthenticateResponse rs = new AuthenticateResponse();
-            rs.UserId = user.Id;
-            rs.UserName = user.Name;
-            rs.AccountName = staff.FullName;
-            rs.Role = user.Role;
+            rs.UserId = acc.Id;
+            rs.UserName = acc.Name;
+            rs.AccountName = user.FullName;
+            rs.Role = acc.Role;
             rs.Token = _jwtTokenService.GenerateToken<Guid>(rs.UserId, secretString);
             return rs;
         }

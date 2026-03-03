@@ -70,7 +70,7 @@ namespace Web.API.Services
             }
             try
             {
-                return (string)_httpContextAccessor.HttpContext.Items[ContextItems.StaffName] ?? string.Empty;
+                return (string)_httpContextAccessor.HttpContext.Items[ContextItems.Username] ?? string.Empty;
             }
             catch (Exception)
             {
@@ -83,19 +83,19 @@ namespace Web.API.Services
             {
                 throw new InvalidOperationException("HttpContext is not available");
             }
-            return (Guid)_httpContextAccessor.HttpContext.Items[ContextItems.StaffId];
+            return (Guid)_httpContextAccessor.HttpContext.Items[ContextItems.UserId];
         }
         public UserInfor GetUserInfor(Guid accId)
         {
             Account acc = _context.Accounts.First(en => en.Id == accId);
-            Staff staff = _context.Staffs.First(en => en.Id == acc.StaffId);
+            User user = _context.Users.First(en => en.Id == acc.UserId);
             return new UserInfor()
             {
-                UserId = accId,
-                Username = acc.Name,
+                UserId = user.Id,
+                UserName = user.FullName,
                 Role = acc.Role,
-                StaffId = staff.Id,
-                StaffName = staff.FullName
+                AccountId = acc.Id,
+                AccountName = acc.Name
             };
         }
     }
